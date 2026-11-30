@@ -1,0 +1,51 @@
+name: Build LOOP Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "android/**"
+      - "index.html"
+      - "style.css"
+      - "app.js"
+      - ".github/workflows/android-apk.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Prepare offline web app assets
+        run: |
+          mkdir -p android/app/src/main/assets/www/icons
+          cp index.html style.css app.js android/app/src/main/assets/www/
+          cp manifest.webmanifest android/app/src/main/assets/www/
+          cp sw.js android/app/src/main/assets/www/
+          cp -r icons/. android/app/src/main/assets/www/icons/
+
+      - name: Build debug APK
+        working-directory: android
+        run: gradle --no-daemon assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: LOOP-Android-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
