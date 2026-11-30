@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b10"><meta name="description" content="Private offline short-video library">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<title>LOOP — Offline Video Library</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brandmark">L</span><span>LOOP</span></div><div class="top-actions"><span id="count" class="count">0 VIDEOS</span><button id="openAdd" class="round" aria-label="Add videos">＋</button></div></header>
+<main>
+<section id="feed" class="feed" aria-label="Video feed">
+  <div id="empty" class="empty"><div class="empty-icon">▶</div><h1>Your private video space.</h1><p>Add videos by pasting a direct video link or importing a file. They stay inside LOOP and work offline.</p><button id="emptyAdd" class="primary">＋ Add your first video</button></div>
+</section>
+</main>
+<nav class="bottom"><button class="navitem active" id="homeBtn"><span>▣</span>Library</button><button class="navitem" id="shuffleBtn"><span>⤨</span>Shuffle</button><button class="navitem" id="manageBtn"><span>☷</span>Manage</button></nav>
+<div id="addSheet" class="sheet hidden"><div class="sheet-card"><div class="sheet-head"><div><small>YOUR PRIVATE LIBRARY</small><h2>Add videos</h2></div><button class="close" data-close>×</button></div>
+<label for="videoUrl">Paste a direct video URL</label><div class="urlrow"><input id="videoUrl" type="url" placeholder="https://example.com/video.mp4"><button id="downloadBtn" class="primary">Add</button></div><p class="hint">Direct MP4 / WebM links work best. Some social-platform links cannot be downloaded directly due to their access controls or browser restrictions.</p>
+<div class="or"><span>OR</span></div><label class="filepick">＋ Choose video files<input id="fileInput" type="file" accept="video/*" multiple></label><p class="hint">Imported videos are stored privately in this app, not in your phone gallery.</p><div id="addStatus" class="status"></div>
+</div></div>
+<div id="manageSheet" class="sheet hidden"><div class="sheet-card"><div class="sheet-head"><div><small>LOCAL STORAGE</small><h2>Manage videos</h2></div><button class="close" data-close>×</button></div><div id="videoList" class="video-list"></div><button id="clearAll" class="danger">Delete all videos</button></div></div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
